@@ -1,0 +1,10 @@
+# virtual environment
+venv/
+.venv/
+
+# private environment data
+env/
+env/**
+*/env/
+.env
+
