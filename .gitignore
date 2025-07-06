@@ -8,3 +8,12 @@ env/**
 */env/
 .env
 
+# vscode
+.vscode/
+
+
+# pycache
+__pycache__
+
+# dotevn
+.env/
