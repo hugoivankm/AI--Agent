@@ -5,7 +5,7 @@ from pathlib import Path
 from functions.get_file_content import get_file_content
 
 
-class TestGetFilesInfo(unittest.TestCase):
+class TestGetFilesContent(unittest.TestCase):
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.root = Path(self.temp_dir.name)
@@ -20,7 +20,6 @@ class TestGetFilesInfo(unittest.TestCase):
                 for line in file:
                     for word in line.split():
                         small_lorem.append(word.strip())
-                
                 while(len(large_lorem) < LARGE_FILE_WORD_COUNT):
                     for word in small_lorem:
                         large_lorem.append(word.strip())
@@ -56,15 +55,35 @@ class TestGetFilesInfo(unittest.TestCase):
 
         self.assertEqual(actual_content, expected_content)
 
-    def test_handles_non_existent_file(self):
+    def test_errors_on_file_outside_workdir(self):
         working_dir = self.root
-        file_path = "/non_existent_file.txt"
+        file_path = "/outside.txt"
         expected_error_message = f'Error: Cannot read "{file_path}" as it is outside the permitted working directory'
 
         actual_result = get_file_content(working_dir, file_path)
 
         self.assertEqual(actual_result, expected_error_message)
+        
+    def test_errors_on_not_a_file(self):
+        working_dir = self.root
+        file_path = "test_dir/not_a_file/"
+        expected_error_message = f'Error: File not found or is not a regular file: "{file_path}"'
+        
+        actual_result = get_file_content(working_dir, file_path)
 
+        self.assertEqual(actual_result, expected_error_message)
+        
+    def test_truncates_on_large_file(self):
+        working_dir = self.root
+        file_path = self.subdir / "large.txt"
+        expected_footer_message = f'[...File "{file_path}" truncated at 10000 characters].' 
+        
+        actual_result = get_file_content(working_dir, file_path)
+        
+        if not actual_result:
+            self.fail("Error: no content from get_file_content")
+        
+        self.assertTrue(len(actual_result) > 10000 and expected_footer_message in actual_result)
 
 if __name__ == "__main__":
     unittest.main()
