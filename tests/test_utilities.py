@@ -3,8 +3,8 @@ import tempfile
 from pathlib import Path
 from functions.utilities import normalize_path, is_in_dir, get_parent_child_paths
 
-class TestUtilities(unittest.TestCase):
 
+class TestUtilities(unittest.TestCase):
     def setUp(self):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.root = Path(self.temp_dir.name)
@@ -12,7 +12,7 @@ class TestUtilities(unittest.TestCase):
         self.test_root.mkdir(exist_ok=True)
         self.subdir = self.root / "mydir"
         self.subdir.mkdir(exist_ok=True)
-            
+
     def tearDown(self):
         self.temp_dir.cleanup()
 
@@ -63,6 +63,7 @@ class TestUtilities(unittest.TestCase):
 
     def test_get_parent_child_paths_empty_inputs(self):
         self.assertIsNone(get_parent_child_paths("", ""))
+
 
 if __name__ == "__main__":
     unittest.main()

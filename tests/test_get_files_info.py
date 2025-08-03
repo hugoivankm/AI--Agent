@@ -33,7 +33,7 @@ class TestGetFilesInfo(unittest.TestCase):
 
     def test_non_directory_target(self):
         result = get_files_info(self.subdir, "file1.txt")
-        self.assertTrue(result.startswith('Error:'))
+        self.assertTrue(result.startswith("Error:"))
 
     def test_empty_directory(self):
         empty_subdir = self.subdir / "empty"
@@ -41,7 +41,6 @@ class TestGetFilesInfo(unittest.TestCase):
         result = get_files_info(self.subdir, "empty")
         self.assertEqual(result.strip(), "")
 
-   
     def test_default_directory_argument(self):
         original_cwd = Path.cwd()
         try:
@@ -58,6 +57,7 @@ class TestGetFilesInfo(unittest.TestCase):
     def test_missing_target_directory(self):
         result = get_files_info(self.subdir, "")
         self.assertTrue(result.startswith("Error:"))
+
 
 if __name__ == "__main__":
     unittest.main()
