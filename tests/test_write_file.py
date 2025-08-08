@@ -82,7 +82,9 @@ class TestWriteFile(unittest.TestCase):
 
         result = write_file(self.working_directory, file_path, "content")
 
-        self.assertIn("Error: Could not create parent directories for or file for", result)
+        self.assertIn(
+            "Error: Could not create parent directories for or file for", result
+        )
         self.assertIn("Disk full", result)
 
     @patch("functions.write_file.get_parent_child_paths")
