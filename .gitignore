@@ -20,3 +20,9 @@ _pycache_
 .vscode/
 .vscode/
 *.vscode
+<<<<<<< HEAD
+=======
+ 
+# dot env
+.env
+>>>>>>> 5397180 (minor adjustments)
