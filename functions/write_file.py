@@ -1,4 +1,5 @@
 from functions.utilities import get_parent_child_paths
+from google.genai import types
 import os
 
 
@@ -30,3 +31,24 @@ def write_file(working_directory, file_path, content):
         return (
             f"Error: An unexpected exception occurred while writing file content '{e}'"
         )
+
+
+
+schema_write_file = types.FunctionDeclaration(
+    name="write_file",
+    description="Write file contents specified by a file path, constrained to the working directory.",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="The file path to read contents from, relative to the working directory. If not provided an error is expected",
+            ),
+            "content": types.Schema(
+                type=types.Type.STRING,
+                description="Contents to be written in the file"
+            )
+        },
+        required=["file_path", "content"]
+    ),
+)
