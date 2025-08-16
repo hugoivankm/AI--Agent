@@ -17,7 +17,7 @@ def write_file(working_directory, file_path, content):
                 f.write("")
     except OSError as ose:
         return f"Error: Could not create parent directories for or file for '{file_path}': {ose}"
-    except Exception as e:
+    except Exception:
         return "Error: Invalid paths returned"
 
     try:
