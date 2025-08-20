@@ -31,4 +31,10 @@ _pycache_
 
 # ruff
 .ruff_cache/
+<<<<<<< HEAD
 >>>>>>> 5736b1c (Update .gitignore)
+=======
+
+# calculator
+calculator/
+>>>>>>> a7ed2d6 (Function calling)
