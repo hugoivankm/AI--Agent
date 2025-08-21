@@ -94,7 +94,7 @@ try:
                 raise ValueError("Response does not contain the expected fields.")
 
             messages.append(
-                types.Content(role="user", parts=[types.Part(text=response)])
+                types.Content(role="user", parts=[types.Part(text=response.text)])
             )
 except Exception as e:
     print(f"An unexpected exception occcured: {e}")
