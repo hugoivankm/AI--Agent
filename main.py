@@ -35,13 +35,13 @@ except IndexError:
 except ValueError as ve:
     print(ve)
     sys.exit(1)
-    
+
 available_functions = types.Tool(
     function_declarations=[
         schema_get_files_info,
         schema_get_file_content,
         schema_run_python_file,
-        schema_write_file   
+        schema_write_file,
     ]
 )
 
@@ -60,25 +60,25 @@ All paths you provide should be relative to the working directory. You do not ne
 
 messages = [types.Content(role="user", parts=[types.Part(text=user_prompt)])]
 
-CONFIG=types.GenerateContentConfig(
+CONFIG = types.GenerateContentConfig(
     tools=[available_functions], system_instruction=system_prompt
 )
-
 
 try:
     for _ in range(20):
         response = client.models.generate_content(
-            model="gemini-2.0-flash-001",
-            contents=messages,
-            config=CONFIG
+            model="gemini-2.0-flash-001", contents=messages, config=CONFIG
         )
-
-        if hasattr(response, 'text') and response.text:
-            print(response.text)
-            break
 
         for candidate in response.candidates:
             messages.append(candidate.content)
+            for part in candidate.content.parts:
+                if hasattr(part, "text") and part.text:
+                    print(part.text)
+                    done = True
+                    break
+        if done:
+            break
 
         for function_call_part in response.function_calls:
             verbose = False
@@ -90,7 +90,9 @@ try:
                 response = function_call_result.parts[0].function_response.response
             except Exception:
                 raise ValueError("Response does not contain the expected fields.")
-            
-            messages.append(types.Content(role="user", parts=[types.Part(text=response)]))
+
+            messages.append(
+                types.Content(role="user", parts=[types.Part(text=response)])
+            )
 except Exception as e:
     print(f"An unexpected exception occcured: {e}")
