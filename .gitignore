@@ -25,4 +25,10 @@ _pycache_
  
 # dot env
 .env
+<<<<<<< HEAD
 >>>>>>> 5397180 (minor adjustments)
+=======
+
+# ruff
+.ruff_cache/
+>>>>>>> 5736b1c (Update .gitignore)
