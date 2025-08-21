@@ -64,21 +64,33 @@ CONFIG=types.GenerateContentConfig(
     tools=[available_functions], system_instruction=system_prompt
 )
 
-response = client.models.generate_content(
-    model="gemini-2.0-flash-001",
-    contents=messages,
-    config=CONFIG
-)
 
-for function_call_part in response.function_calls:
-    verbose = False
-    if flags and flags[0] == "--verbose":
-        verbose = True
-    function_call_result = call_function(function_call_part, verbose)
-    try:
-        response = function_call_result.parts[0].function_response.response
-        print(f"-> {response}")
-    except Exception:
-        raise ValueError("Response does not contain the expected fields.")
+try:
+    for _ in range(20):
+        response = client.models.generate_content(
+            model="gemini-2.0-flash-001",
+            contents=messages,
+            config=CONFIG
+        )
 
-    
+        if hasattr(response, 'text') and response.text:
+            print(response.text)
+            break
+
+        for candidate in response.candidates:
+            messages.append(candidate.content)
+
+        for function_call_part in response.function_calls:
+            verbose = False
+            if flags and flags[0] == "--verbose":
+                verbose = True
+
+            function_call_result = call_function(function_call_part, verbose)
+            try:
+                response = function_call_result.parts[0].function_response.response
+            except Exception:
+                raise ValueError("Response does not contain the expected fields.")
+            
+            messages.append(types.Content(role="user", parts=[types.Part(text=response)]))
+except Exception as e:
+    print(f"An unexpected exception occcured: {e}")
