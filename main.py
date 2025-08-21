@@ -89,12 +89,12 @@ try:
 
             function_call_result = call_function(function_call_part, verbose)
             try:
-                response = function_call_result.parts[0].function_response.response
+                function_result = function_call_result.parts[0].function_response.response
             except Exception:
                 raise ValueError("Response does not contain the expected fields.")
 
             messages.append(
-                types.Content(role="user", parts=[types.Part(text=response.text)])
+                types.Content(role="user", parts=[types.Part(text=function_result['result'])])
             )
 except Exception as e:
     print(f"An unexpected exception occcured: {e}")
