@@ -78,8 +78,7 @@ try:
                     if hasattr(part, "text") and part.text:
                         print(part.text)
                         is_done = True
-                        break
-        
+                        break  
         if is_done:
             break
         for function_call_part in response.function_calls:
