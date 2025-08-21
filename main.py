@@ -65,6 +65,7 @@ CONFIG = types.GenerateContentConfig(
 )
 
 try:
+    is_done = False
     for _ in range(20):
         response = client.models.generate_content(
             model="gemini-2.0-flash-001", contents=messages, config=CONFIG
@@ -72,14 +73,15 @@ try:
 
         for candidate in response.candidates:
             messages.append(candidate.content)
-            for part in candidate.content.parts:
-                if hasattr(part, "text") and part.text:
-                    print(part.text)
-                    done = True
-                    break
-        if done:
+            if response.function_calls is None or len(response.function_calls) == 0:
+                for part in candidate.content.parts:
+                    if hasattr(part, "text") and part.text:
+                        print(part.text)
+                        is_done = True
+                        break
+        
+        if is_done:
             break
-
         for function_call_part in response.function_calls:
             verbose = False
             if flags and flags[0] == "--verbose":
